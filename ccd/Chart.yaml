@@ -2,7 +2,7 @@ apiVersion: v2
 description: A Helm chart for the HMCTS CCD product.
 name: ccd
 # Static chart version, as uses tag
-version: 0.1.0 # Do not change
+version: 0.1.1
 icon: https://github.com/hmcts/chart-ccd/raw/master/images/icons8-java-50.png
 keywords:
   - ccd
@@ -11,22 +11,22 @@ keywords:
   - case-data-management
 dependencies:
   - name: rpe-service-auth-provider
-    version: 0.3.141
+    version: 0.3.144
     repository: 'oci://hmctsprod.azurecr.io/helm'
     condition: ccd.s2s.enabled
 
   - name: ccd-user-profile-api
-    version: 1.6.19
+    version: 1.6.20
     repository: 'oci://hmctsprod.azurecr.io/helm'
     condition: ccd.userProfile.enabled
 
   - name: ccd-definition-store-api
-    version: 1.6.36
+    version: 1.6.41
     repository: 'oci://hmctsprod.azurecr.io/helm'
     condition: ccd.definitionStore.enabled
 
   - name: ccd-data-store-api
-    version: 2.0.55
+    version: 2.0.58
     repository: 'oci://hmctsprod.azurecr.io/helm'
     condition: ccd.dataStore.enabled
 
@@ -56,12 +56,12 @@ dependencies:
     condition: ccd.printService.enabled
 
   - name: ccd-case-activity-api
-    version: 1.3.21
+    version: 1.3.22
     repository: 'oci://hmctsprod.azurecr.io/helm'
     condition: ccd.activityApi.enabled
 
   - name: ccd-test-stubs-service
-    version: 1.2.16
+    version: 1.2.17
     repository: 'oci://hmctsprod.azurecr.io/helm'
     condition: ccd.testStubsService.enabled
 
@@ -81,7 +81,7 @@ dependencies:
     condition: ccd.blobstorage.enabled
 
   - name: em-anno
-    version: 2.1.9
+    version: 2.1.11
     repository: 'oci://hmctsprod.azurecr.io/helm'
     condition: ccd.emAnnotation.enabled
 
@@ -96,12 +96,12 @@ dependencies:
     condition: ccd.elastic.enabled
 
   - name: am-role-assignment-service
-    version: 0.0.90
+    version: 0.0.91
     repository: 'oci://hmctsprod.azurecr.io/helm'
     condition: ccd.ras.enabled
 
   - name: ccd-message-publisher
-    version: 0.1.34
+    version: 0.1.37
     repository: 'oci://hmctsprod.azurecr.io/helm'
     condition: ccd.mps.enabled
 
